@@ -4,3 +4,4 @@ Disallow:
 Sitemap: https://neoneye.github.io/vibe-coding-lab/sitemap.xml
 Sitemap: https://neoneye.github.io/pdoom-calculator/sitemap.xml
 Sitemap: https://neoneye.github.io/sew-fantasy/sitemap.xml
+Sitemap: https://neoneye.github.io/agent-memory-atlas/sitemap.xml
