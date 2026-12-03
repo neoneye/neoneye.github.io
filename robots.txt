@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://neoneye.github.io/vibe-coding-lab/sitemap.xml
