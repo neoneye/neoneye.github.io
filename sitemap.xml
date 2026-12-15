@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Index of the subsites' sitemaps. A sitemap index may not point to another sitemap index, and
+     /sew-fantasy/sitemap.xml is one, so the two sitemaps it contains are listed here directly. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://neoneye.github.io/vibe-coding-lab/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://neoneye.github.io/sew-fantasy/sitemap-page.xml</loc></sitemap>
+  <sitemap><loc>https://neoneye.github.io/sew-fantasy/documentation/sitemap.xml</loc></sitemap>
+</sitemapindex>
