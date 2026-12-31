@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simon Strandgaard</title>
+    <title>Simon Strandgaard, nickname "neoneye"</title>
     <meta name="description" content="Simon Strandgaard — developer. Projects on AI planning, agent memory, ARC-AGI puzzles and browser experiments.">
-    <meta name="color-scheme" content="dark light">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://neoneye.github.io/">
-    <meta property="og:title" content="Simon Strandgaard">
+    <meta property="og:title" content='Simon Strandgaard, nickname "neoneye"'>
     <meta property="og:description" content="Developer. Projects on AI planning, agent memory, ARC-AGI puzzles and browser experiments.">
     <meta property="og:image" content="https://neoneye.github.io/simon-strandgaard.jpg">
     <meta name="twitter:card" content="summary">
@@ -23,649 +22,59 @@
   gtag('config', 'G-2F6NE7JWTR');
 </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
     <style>
-        :root {
-            --bg: #0b0c0e;
-            --surface: #121417;
-            --text: #e6e8ea;
-            --muted: #8b929c;
-            --border: #23272d;
-            --border-hover: #4a4436;
-            --accent: #e8a33d;
-            --grid-line: rgba(255, 255, 255, .022);
-            --glow: rgba(232, 163, 61, .13);
-            --chamfer: 14px;
-            --chamfer-in: 13px;
-        }
+        body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+        nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+        hr { margin: 1.5rem 0; }
+        dd { margin: 0.25rem 0 1.25rem; }
 
-        @media (prefers-color-scheme: light) {
-            :root {
-                --bg: #f1f0ed;
-                --surface: #ffffff;
-                --text: #16181b;
-                --muted: #5f6670;
-                --border: #d9dbdf;
-                --border-hover: #bda471;
-                --accent: #96620f;
-                --grid-line: rgba(0, 0, 0, .028);
-                --glow: rgba(150, 98, 15, .10);
-            }
-        }
-
-        * { box-sizing: border-box; }
-
-        /* The static grid is the no-WebGL fallback; the shader replaces it. */
-        html {
-            background-color: var(--bg);
-            background-image:
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 52px 52px;
-        }
-
-        html.shader-bg { background-image: none; }
-
-        #bg {
-            position: fixed;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        body {
-            margin: 0;
-            padding: 4rem 1.25rem 4rem;
-            background: transparent;
-            color: var(--text);
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .wrap { max-width: 61rem; margin: 0 auto; }
-
-        /* --- shared chamfer: cut the top-right and bottom-left corners --- */
-        .chamfer {
-            clip-path: polygon(
-                0 0,
-                calc(100% - var(--chamfer)) 0,
-                100% var(--chamfer),
-                100% 100%,
-                var(--chamfer) 100%,
-                0 calc(100% - var(--chamfer))
-            );
-        }
-
-        /* --- header --- */
-        header { text-align: center; margin-bottom: 4.5rem; }
-
-        .portrait-frame {
-            display: inline-block;
-            padding: 1px;
-            background: var(--border);
-            transition: background .18s;
-        }
-
-        .portrait {
-            display: block;
-            width: 124px;
-            height: 124px;
-            object-fit: cover;
-            clip-path: polygon(
-                0 0,
-                calc(100% - var(--chamfer-in)) 0,
-                100% var(--chamfer-in),
-                100% 100%,
-                var(--chamfer-in) 100%,
-                0 calc(100% - var(--chamfer-in))
-            );
-        }
-
-        .portrait-frame:hover { background: var(--accent); }
-
-        h1 {
-            font-family: "Space Grotesk", Inter, sans-serif;
-            font-weight: 700;
-            font-size: 2.25rem;
-            letter-spacing: -.02em;
-            margin: 1.5rem 0 .5rem;
-        }
-
-        .role {
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .15em;
-            line-height: 1.9;
-            color: var(--accent);
-            max-width: 28rem;
-            margin: 0 auto 2rem;
-        }
-
-        .contact {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.75rem;
-        }
-
-        .contact a {
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .13em;
-            color: var(--muted);
-            text-decoration: none;
-            padding-bottom: 3px;
-            border-bottom: 1px solid transparent;
-            transition: color .15s, border-color .15s;
-        }
-
-        .contact a:hover,
-        .contact a:focus-visible {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-        }
-
-        /* --- section label --- */
-        .section-head {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .22em;
-            color: var(--muted);
-        }
-
-        .section-head::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .section-head .count { color: var(--accent); }
-
-        /* --- project grid --- */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
-            gap: 1rem;
-        }
-
-        .card {
-            display: block;
-            padding: 1px;
-            background: var(--border);
-            text-decoration: none;
-            color: inherit;
-            transition: background .18s, transform .18s, filter .18s;
-        }
-
-        .card-inner {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            padding: 1.375rem 1.5rem 1.5rem;
-            background: var(--surface);
-            clip-path: polygon(
-                0 0,
-                calc(100% - var(--chamfer-in)) 0,
-                100% var(--chamfer-in),
-                100% 100%,
-                var(--chamfer-in) 100%,
-                0 calc(100% - var(--chamfer-in))
-            );
-        }
-
-        .card:hover,
-        .card:focus-visible {
-            background: var(--border-hover);
-            transform: translateY(-2px);
-            filter: drop-shadow(0 6px 18px var(--glow));
-        }
-
-        .card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.125rem;
-        }
-
-        .idx {
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: .6875rem;
-            letter-spacing: .14em;
-            color: var(--muted);
-            opacity: .7;
-        }
-
-        .glyph {
-            width: 26px;
-            height: 26px;
-            color: var(--accent);
-            opacity: .5;
-            transition: opacity .18s;
-        }
-
-        .card:hover .glyph,
-        .card:focus-visible .glyph { opacity: 1; }
-
-        .card h3 {
-            font-family: "Space Grotesk", Inter, sans-serif;
-            font-weight: 500;
-            font-size: 1.125rem;
-            letter-spacing: -.01em;
-            margin: 0 0 .5rem;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: .9375rem;
-            margin: 0 0 1.5rem;
-        }
-
-        .tag {
-            margin-top: auto;
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: .6875rem;
-            text-transform: uppercase;
-            letter-spacing: .13em;
-            color: var(--muted);
-        }
-
-        .tag::before {
-            content: "// ";
-            color: var(--accent);
-        }
-
-        /* --- footer --- */
-        footer {
-            margin-top: 4rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--border);
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: .6875rem;
-            text-transform: uppercase;
-            letter-spacing: .18em;
-            color: var(--muted);
-            opacity: .65;
-        }
-
-        @media (max-width: 30rem) {
-            body { padding-top: 2.5rem; }
-            h1 { font-size: 1.875rem; }
-            .contact { gap: 1.25rem; }
-            .section-head { letter-spacing: .16em; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * { transition: none !important; }
-            .card:hover { transform: none; }
+        @media (min-width: 32rem) {
+            img { float: right; }
+            dl { display: grid; grid-template-columns: max-content 1fr; gap: 1.25rem 2rem; }
+            dd { margin: 0; }
         }
     </style>
 </head>
 <body>
-    <canvas id="bg" aria-hidden="true"></canvas>
+    <header>
+        <img src="simon-strandgaard.jpg" alt="Simon Strandgaard" width="104" height="104">
+        <h1>Simon Strandgaard, nickname "neoneye"</h1>
+        <p>Greetings from Copenhagen, Denmark. I have been a programmer since 1992.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:neoneye@gmail.com">Email</a>
+            <a href="https://github.com/neoneye">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCeXM0JpLzZhugJegLGvxSbw">YouTube</a>
+            <a href="https://www.linkedin.com/in/simonstrandgaard/">LinkedIn</a>
+        </nav>
+    </header>
 
-    <div class="wrap">
-        <header>
-            <span class="portrait-frame chamfer">
-                <img src="simon-strandgaard.jpg" alt="Simon Strandgaard" class="portrait" width="124" height="124">
-            </span>
-            <h1>Simon Strandgaard</h1>
-            <p class="role">Programmer, modern day alchemist doing code</p>
-            <nav class="contact">
-                <a href="mailto:neoneye@gmail.com">Email</a>
-                <a href="https://github.com/neoneye" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://www.youtube.com/channel/UCeXM0JpLzZhugJegLGvxSbw" target="_blank" rel="noopener">YouTube</a>
-                <a href="https://www.linkedin.com/in/simonstrandgaard/" target="_blank" rel="noopener">LinkedIn</a>
-            </nav>
-        </header>
+    <hr>
+    <main>
+        <h2>Some of my projects</h2>
+        <dl>
+            <dt><a href="https://neoneye.github.io/pdoom-calculator/">P(doom) Calculator</a></dt>
+            <dd>Take my survey and get your own estimate of AI existential risk.</dd>
 
-        <main>
-            <div class="section-head">Projects <span class="count">07</span></div>
-            <div class="grid">
+            <dt><a href="https://neoneye.github.io/vibe-coding-lab/">Vibe Coding Lab</a></dt>
+            <dd>My interactive experiments that run in the browser.</dd>
 
-                <a class="card chamfer" href="https://neoneye.github.io/pdoom-calculator/" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">01</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <circle cx="12" cy="12" r="9.25"/>
-                                <path d="M12 6.5v7"/>
-                                <circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/>
-                            </svg>
-                        </div>
-                        <h3>P(doom) Calculator</h3>
-                        <p>Answer a few questions, get your own estimate of AI existential risk.</p>
-                        <span class="tag">AI safety</span>
-                    </div>
-                </a>
+            <dt><a href="https://planexe.org/">PlanExe</a></dt>
+            <dd>Turns a detailed brief into a full project plan — budget, risks, timeline, team.</dd>
 
-                <a class="card chamfer" href="https://planexe.org/" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">02</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path d="M4 2v20"/>
-                                <path d="M4 7h8M4 13h12M4 19h6"/>
-                                <circle cx="12" cy="7" r="1.5"/>
-                                <circle cx="16" cy="13" r="1.5"/>
-                                <circle cx="10" cy="19" r="1.5"/>
-                            </svg>
-                        </div>
-                        <h3>PlanExe</h3>
-                        <p>Turns a detailed brief into a full project plan — budget, risks, timeline, team — then stress-tests it.</p>
-                        <span class="tag">AI planning</span>
-                    </div>
-                </a>
+            <dt><a href="https://neoneye.github.io/agent-memory-atlas/">Agent Memory Atlas</a></dt>
+            <dd>A code-grounded field guide to memory systems for AI agents.</dd>
 
-                <a class="card chamfer" href="https://neoneye.github.io/agent-memory-atlas/" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">03</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path d="M12 2l9 10-9 10-9-10z"/>
-                                <path d="M12 7.5l4.5 4.5-4.5 4.5-4.5-4.5z"/>
-                                <circle cx="12" cy="12" r="1.3"/>
-                            </svg>
-                        </div>
-                        <h3>Agent Memory Atlas</h3>
-                        <p>A code-grounded field guide to memory systems for AI agents.</p>
-                        <span class="tag">research</span>
-                    </div>
-                </a>
+            <dt><a href="https://neoneye.github.io/arc/">ARC Interactive</a></dt>
+            <dd>How many ARC-AGI puzzles can you solve?</dd>
 
-                <a class="card chamfer" href="https://neoneye.github.io/vibe-coding-lab/" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">04</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/>
-                                <path d="M12 12l8.5-4.6M12 12L3.5 7.4M12 12v9.5"/>
-                            </svg>
-                        </div>
-                        <h3>Vibe Coding Lab</h3>
-                        <p>Browser experiments — ray marching, voxel caves, slime mold, 2-player cylinder Tetris.</p>
-                        <span class="tag">experiments</span>
-                    </div>
-                </a>
+            <dt><a href="https://neoneye.github.io/sew-fantasy/">Sew Fantasy</a></dt>
+            <dd>Dress a 3D mannequin.</dd>
 
-                <a class="card chamfer" href="https://neoneye.github.io/arc/" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">05</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <rect x="9" y="3" width="6" height="6" fill="currentColor" stroke="none" opacity=".45"/>
-                                <rect x="15" y="15" width="6" height="6" fill="currentColor" stroke="none" opacity=".45"/>
-                                <path d="M3 3h18v18H3z"/>
-                                <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
-                            </svg>
-                        </div>
-                        <h3>ARC Interactive</h3>
-                        <p>Solve ARC-AGI puzzles in the browser, on desktop or phone.</p>
-                        <span class="tag">puzzles</span>
-                    </div>
-                </a>
-
-                <a class="card chamfer" href="https://neoneye.github.io/sew-fantasy/" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">06</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path d="M9 2.5v3c0 1.6.4 2.9 1 4L5 21h14l-5-11.5c.6-1.1 1-2.4 1-4v-3"/>
-                                <path d="M9 5.5c1.8 1.4 4.2 1.4 6 0"/>
-                                <path d="M10 9.5h4"/>
-                            </svg>
-                        </div>
-                        <h3>Sew Fantasy</h3>
-                        <p>Dress a 3D mannequin in over 250 garments, then see each one as a real pattern, cut and sewn step by step.</p>
-                        <span class="tag">3D sewing</span>
-                    </div>
-                </a>
-
-                <a class="card chamfer" href="https://github.com/neoneye/RainBox" target="_blank" rel="noopener">
-                    <div class="card-inner">
-                        <div class="card-head">
-                            <span class="idx">07</span>
-                            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path d="M3.5 14h17v7.5h-17z"/>
-                                <path d="M7 2.5v7.5M12 4v6M17 2.5v7.5"/>
-                            </svg>
-                        </div>
-                        <h3>(b)RainBox</h3>
-                        <p>A personal assistant that runs entirely on local models.</p>
-                        <span class="tag">local AI</span>
-                    </div>
-                </a>
-
-            </div>
-        </main>
-
-        <footer>Simon Strandgaard // neoneye</footer>
-    </div>
-
-<script>
-/*
- * Spacetime-curvature background.
- *
- * The cursor is a mass that bends the grid. Unlike real spacetime, the
- * curvature has memory: the last 5 seconds of cursor path stay bent and
- * fade out, so you can see where you have been.
- *
- * The trail is a polyline of timestamped samples. Each fragment sums the
- * pull of every segment, weighted by that segment's remaining life, and
- * the grid is drawn from the displaced coordinate.
- */
-(function () {
-    var LIFE = 5000;   // ms a sample stays in the trail
-    var MAX = 32;      // max samples (shader array size)
-    var SAMPLE = 150;  // ms between samples: MAX * SAMPLE covers LIFE
-
-    var cvs = document.getElementById('bg');
-    if (!cvs) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var gl = cvs.getContext('webgl2', {
-        alpha: true, antialias: false, premultipliedAlpha: true, depth: false
-    });
-    if (!gl) return;  // fall back to the static CSS grid
-
-    var VS = '#version 300 es\n' +
-        'void main() {\n' +
-        '  vec2 v[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));\n' +
-        '  gl_Position = vec4(v[gl_VertexID], 0.0, 1.0);\n' +
-        '}';
-
-    var FS = '#version 300 es\n' +
-        'precision highp float;\n' +
-        'uniform float uGrid;\n' +
-        'uniform float uStrength;\n' +
-        'uniform float uRadius;\n' +
-        'uniform int   uCount;\n' +
-        'uniform vec2  uPts[' + MAX + '];\n' +
-        'uniform float uWts[' + MAX + '];\n' +
-        'uniform vec3  uBase;\n' +
-        'uniform vec3  uAccent;\n' +
-        'uniform float uBaseA;\n' +
-        'uniform float uHeatA;\n' +
-        'out vec4 fragColor;\n' +
-        'void main() {\n' +
-        '  vec2 p = gl_FragCoord.xy;\n' +
-        '  vec2 disp = vec2(0.0);\n' +
-        '  float heat = 0.0;\n' +
-        '  float r2 = uRadius * uRadius;\n' +
-        // Sum the pull of each trail segment.
-        '  for (int i = 0; i + 1 < uCount; i++) {\n' +
-        '    vec2 a = uPts[i];\n' +
-        '    vec2 b = uPts[i + 1];\n' +
-        '    vec2 ba = b - a;\n' +
-        '    float dd = dot(ba, ba);\n' +
-        '    float t = dd > 0.0001 ? clamp(dot(p - a, ba) / dd, 0.0, 1.0) : 0.0;\n' +
-        '    vec2 dir = p - (a + ba * t);\n' +
-        '    float dist2 = dot(dir, dir);\n' +
-        '    float f = mix(uWts[i], uWts[i + 1], t) / (1.0 + dist2 / r2);\n' +
-        '    disp -= dir * (uStrength * f / sqrt(max(dist2, 1e-6)));\n' +
-        '    heat += f;\n' +
-        '  }\n' +
-        '  heat = clamp(heat, 0.0, 1.0);\n' +
-        // Draw the grid from the displaced coordinate. fwidth() keeps the
-        // lines antialiased even where the curvature compresses them.
-        '  vec2 q = (p + disp) / uGrid;\n' +
-        '  vec2 d = abs(fract(q - 0.5) - 0.5) / max(fwidth(q) * 1.4, vec2(1e-5));\n' +
-        '  float line = 1.0 - min(min(d.x, d.y), 1.0);\n' +
-        '  vec3 col = mix(uBase, uAccent, smoothstep(0.0, 0.55, heat));\n' +
-        '  float a = line * (uBaseA + uHeatA * heat);\n' +
-        '  fragColor = vec4(col * a, a);\n' +
-        '}';
-
-    function compile(type, src) {
-        var s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-            console.warn('bg shader:', gl.getShaderInfoLog(s));
-            return null;
-        }
-        return s;
-    }
-
-    var vs = compile(gl.VERTEX_SHADER, VS);
-    var fs = compile(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return;
-
-    var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        console.warn('bg link:', gl.getProgramInfoLog(prog));
-        return;
-    }
-    gl.useProgram(prog);
-
-    var U = {};
-    ['uGrid', 'uStrength', 'uRadius', 'uCount', 'uPts', 'uWts',
-     'uBase', 'uAccent', 'uBaseA', 'uHeatA'].forEach(function (n) {
-        U[n] = gl.getUniformLocation(prog, n);
-    });
-
-    // The shader emits premultiplied color, so the alpha channel must use its
-    // own factors. A plain blendFunc(SRC_ALPHA, ...) would square the alpha
-    // against a transparent clear and the grid would composite to nothing.
-    gl.enable(gl.BLEND);
-    gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
-
-    var light = window.matchMedia('(prefers-color-scheme: light)');
-    function theme() {
-        // baseA keeps the resting grid near the 2% of the CSS grid it replaces;
-        // heatA is what the wake adds on top.
-        return light.matches
-            ? { base: [0.09, 0.10, 0.12], accent: [0.59, 0.38, 0.06], baseA: 0.05, heatA: 0.45 }
-            : { base: [0.62, 0.65, 0.70], accent: [0.91, 0.64, 0.24], baseA: 0.05, heatA: 0.55 };
-    }
-
-    var scale = 1;
-    function resize() {
-        scale = Math.min(window.devicePixelRatio || 1, 2) * 0.75;
-        var w = Math.max(1, Math.round(window.innerWidth * scale));
-        var h = Math.max(1, Math.round(window.innerHeight * scale));
-        if (cvs.width !== w || cvs.height !== h) {
-            cvs.width = w;
-            cvs.height = h;
-            gl.viewport(0, 0, w, h);
-        }
-    }
-
-    var pts = [];        // {x, y, t} in CSS px, y measured from the top
-    var cursor = null;   // live pointer position, or null once it leaves
-    var running = false;
-
-    var ptsBuf = new Float32Array(MAX * 2);
-    var wtsBuf = new Float32Array(MAX);
-
-    function frame() {
-        var now = performance.now();
-        resize();
-
-        // Drop expired samples.
-        while (pts.length && now - pts[0].t > LIFE) pts.shift();
-
-        // Build the polyline: history, then the live cursor at full weight.
-        var list = pts.slice();
-        if (cursor) list.push({ x: cursor.x, y: cursor.y, t: now });
-        if (list.length > MAX) list = list.slice(list.length - MAX);
-        if (list.length === 1) list.push(list[0]);  // a lone sample is a point well
-
-        var n = Math.min(list.length, MAX);
-        for (var i = 0; i < n; i++) {
-            ptsBuf[i * 2] = list[i].x * scale;
-            // gl_FragCoord has y up from the bottom; pointer events have y down.
-            ptsBuf[i * 2 + 1] = (window.innerHeight - list[i].y) * scale;
-            var k = Math.max(0, Math.min(1, 1 - (now - list[i].t) / LIFE));
-            wtsBuf[i] = k * k * (3 - 2 * k);  // ease the fade out
-        }
-
-        var c = theme();
-        gl.uniform1f(U.uGrid, 52 * scale);
-        gl.uniform1f(U.uStrength, 30 * scale);
-        gl.uniform1f(U.uRadius, 150 * scale);
-        gl.uniform1i(U.uCount, n);
-        gl.uniform2fv(U.uPts, ptsBuf);
-        gl.uniform1fv(U.uWts, wtsBuf);
-        gl.uniform3fv(U.uBase, c.base);
-        gl.uniform3fv(U.uAccent, c.accent);
-        gl.uniform1f(U.uBaseA, c.baseA);
-        gl.uniform1f(U.uHeatA, c.heatA);
-
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-        // Hand over from the CSS grid only once something is actually on the
-        // canvas, so a tab that loads hidden (no rAF) still shows a grid.
-        document.documentElement.classList.add('shader-bg');
-
-        // Idle once the trail is empty: the flat grid just drawn stays put.
-        if (!pts.length && !cursor) { running = false; return; }
-        requestAnimationFrame(frame);
-    }
-
-    function kick() {
-        if (!running) { running = true; requestAnimationFrame(frame); }
-    }
-
-    window.addEventListener('pointermove', function (e) {
-        cursor = { x: e.clientX, y: e.clientY };
-        var last = pts[pts.length - 1];
-        if (!last || performance.now() - last.t > SAMPLE) {
-            pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-            if (pts.length > MAX) pts.shift();
-        }
-        kick();
-    }, { passive: true });
-
-    // Leaving the window drops the mass but keeps the wake decaying.
-    window.addEventListener('pointerout', function (e) {
-        if (!e.relatedTarget) cursor = null;
-    }, { passive: true });
-
-    window.addEventListener('resize', kick, { passive: true });
-    if (light.addEventListener) light.addEventListener('change', kick);
-
-    kick();
-})();
-</script>
+            <dt><a href="https://github.com/neoneye/RainBox">(b)RainBox</a></dt>
+            <dd>A personal assistant that use local models.</dd>
+        </dl>
+    </main>
+    <hr>
+    <footer>Simon Strandgaard // neoneye</footer>
 </body>
 </html>
